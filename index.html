@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiona Cannon — Program Manager</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0b0f17',
+                        cardBg: 'rgba(18, 24, 38, 0.75)',
+                        accentPrimary: '#38bdf8',
+                        accentSecondary: '#818cf8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ambient subtle glowing background effect */
+        .glow-bg {
+            background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12) 0%, rgba(129, 140, 248, 0.05) 45%, rgba(11, 15, 23, 0) 70%);
+        }
+        /* Custom animated pulse border glow */
+        @keyframes subtlePulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .pulse-glow {
+            animation: subtlePulse 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 sm:p-6 overflow-hidden relative">
+
+    <!-- Ambient Gradient Background -->
+    <div class="absolute inset-0 glow-bg pointer-events-none"></div>
+
+    <!-- Main Card Container -->
+    <main class="relative z-10 w-full max-w-lg bg-cardBg backdrop-blur-xl border border-slate-800/80 rounded-2xl p-8 sm:p-12 shadow-2xl text-center space-y-6 transform transition-all">
+        
+        <!-- Subtle Status Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/60 text-xs font-medium text-slate-300 shadow-inner">
+            <span class="relative flex h-2 w-2">
+                <span class="pulse-glow absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+            </span>
+            <span>New website coming soon</span>
+        </div>
+
+        <!-- Name & Title Block -->
+        <div class="space-y-3">
+            <h1 class="text-3xl sm:text-4xl sm:leading-tight font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                Fiona Cannon
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-sky-400/90 tracking-wide">
+                Program Manager
+            </p>
+        </div>
+
+        <!-- Divider Line -->
+        <div class="w-12 h-0.5 bg-gradient-to-r from-sky-500/40 via-indigo-500/40 to-transparent mx-auto rounded-full"></div>
+
+        <!-- Location Badge -->
+        <div class="flex items-center justify-center gap-1.5 text-sm font-medium text-slate-400">
+            <!-- Map Pin Icon -->
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Melbourne, Australia</span>
+        </div>
+
+        <!-- Optional Subtle Footer Notice -->
+        <div class="pt-4 border-t border-slate-800/60 text-xs text-slate-500">
+            &copy; <span id="year"></span> Fiona Cannon. All rights reserved.
+        </div>
+
+    </main>
+
+    <script>
+        // Set dynamic current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
